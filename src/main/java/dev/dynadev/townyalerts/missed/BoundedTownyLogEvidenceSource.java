@@ -1,0 +1,8 @@
+package dev.dynadev.townyalerts.missed;
+import java.io.*; import java.nio.ByteBuffer; import java.nio.channels.SeekableByteChannel; import java.nio.charset.StandardCharsets; import java.nio.file.*; import java.time.*; import java.util.regex.*;
+public final class BoundedTownyLogEvidenceSource implements LogEvidenceSource {
+ static final int MAX_BYTES=2*1024*1024,MAX_LINES=20_000; private static final Pattern LINE=Pattern.compile("^\\[(\\d{2}:\\d{2}:\\d{2})].*\\[Towny] Towny DailyTimerTask took \\d+ms to process\\.$"); private final Path log; private int inspections;
+ public BoundedTownyLogEvidenceSource(Path log){this.log=log;}
+ public boolean confirmsCycle(Instant expected,long toleranceMillis){inspections++;if(!Files.isRegularFile(log,LinkOption.NOFOLLOW_LINKS))return false;try(SeekableByteChannel c=Files.newByteChannel(log,StandardOpenOption.READ)){long size=c.size(),start=Math.max(0,size-MAX_BYTES);c.position(start);ByteBuffer b=ByteBuffer.allocate((int)(size-start));while(b.hasRemaining()&&c.read(b)>0){}b.flip();String text=StandardCharsets.UTF_8.decode(b).toString();String[] lines=text.split("\\R");int first=Math.max(start>0?1:0,lines.length-MAX_LINES);ZoneId zone=ZoneId.systemDefault();LocalDate expectedDate=expected.atZone(zone).toLocalDate();for(int i=first;i<lines.length;i++){Matcher m=LINE.matcher(lines[i]);if(!m.matches())continue;Instant found=ZonedDateTime.of(expectedDate,LocalTime.parse(m.group(1)),zone).toInstant();if(Math.abs(found.toEpochMilli()-expected.toEpochMilli())<=toleranceMillis)return true;}return false;}catch(IOException|DateTimeException e){return false;}}
+ int inspections(){return inspections;}
+}

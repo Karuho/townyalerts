@@ -1,0 +1,16 @@
+name: TownyAlerts
+version: '${project.version}'
+main: dev.dynadev.townyalerts.TownyAlertsPlugin
+api-version: '1.19'
+author: DynaDev
+description: Community Towny event alerts for Discord via DiscordSRV.
+depend: [Towny, DiscordSRV]
+commands:
+  townyalerts:
+    description: TownyAlerts administration.
+    usage: /townyalerts <status|test|reload>
+    permission: townyalerts.admin
+permissions:
+  townyalerts.admin:
+    description: Allows TownyAlerts administration.
+    default: op

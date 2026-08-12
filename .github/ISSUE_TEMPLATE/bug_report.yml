@@ -1,0 +1,27 @@
+name: Bug report
+description: Report a reproducible TownyAlerts problem
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Do not include passwords, tokens, webhook URLs, private logs, or undisclosed vulnerabilities.
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Minecraft, Java, Paper/Purpur, Towny, DiscordSRV, and TownyAlerts versions.
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+    validations:
+      required: true

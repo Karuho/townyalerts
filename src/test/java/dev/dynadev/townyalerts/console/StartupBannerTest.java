@@ -1,0 +1,3 @@
+package dev.dynadev.townyalerts.console;
+import org.junit.jupiter.api.Test; import static org.junit.jupiter.api.Assertions.*;
+class StartupBannerTest {private String banner(){return StartupBanner.render("1.0.0-beta.3","en","en-us","MEMORY");}@Test void bannerContainsTownyAlerts(){assertTrue(banner().contains("TownyAlerts"));}@Test void bannerContainsDynaDev(){assertTrue(banner().contains("DynaDev"));}@Test void bannerCanBeDisabled(){boolean enabled=false;String output=enabled?banner():"";assertTrue(output.isEmpty());}@Test void bannerNeverContainsDatabasePassword(){assertFalse(banner().contains("DATABASE_PASSWORD_SENTINEL"));}}

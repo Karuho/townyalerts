@@ -1,0 +1,50 @@
+# Build
+target/
+*.class
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+secrets.yml
+secrets.yaml
+config.local.yml
+config.local.yaml
+local.properties
+settings.xml
+
+# Local databases
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+
+# Database dumps / backups
+*.sql
+*.dump
+*.bak
+*.backup
+
+# Local test servers
+server/
+test-server/
+run/
+plugins/
+logs/
+
+*.log

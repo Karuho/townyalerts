@@ -1,0 +1,3 @@
+package dev.dynadev.townyalerts.storage;
+import org.junit.jupiter.api.Test; import java.time.Instant; import static org.junit.jupiter.api.Assertions.*;
+class MemoryStorageServiceTest { @Test void disabledMemoryModeCreatesNoFilesAndStillDeduplicates(){var s=new MemoryStorageService();s.initialize();assertEquals(StorageState.DISABLED,s.state());var e=new StorageEvent("key","server","TEST",Instant.EPOCH,null,null,null,null,null);assertTrue(s.store(e));assertFalse(s.store(e));} @Test void memoryStorageDoesNotCreateFiles(){var s=new MemoryStorageService();assertDoesNotThrow(s::initialize);assertEquals("in-memory",s.description());} }

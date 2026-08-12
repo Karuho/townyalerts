@@ -1,0 +1,8 @@
+package dev.dynadev.townyalerts.service;
+import dev.dynadev.townyalerts.config.PluginConfig; import org.junit.jupiter.api.Test; import java.util.*; import static org.junit.jupiter.api.Assertions.*;
+class DiscordAlertServiceTest {
+ private PluginConfig config(int attempts){return new PluginConfig("en",true,"12345678901234567","","","",true,true,true,true,true,true,"Server","Footer",true,attempts,1,false);}
+ @Test void retriesAtMostConfiguredMaximum(){List<Runnable> tasks=new ArrayList<>();List<String>warnings=new ArrayList<>();DiscordGateway g=new FakeGateway(DiscordGateway.State.NOT_READY,false);new DiscordAlertService(()->config(3),g,(task,ticks)->tasks.add(task),warnings::add,x->{}).send(null);assertEquals(1,tasks.size());tasks.remove(0).run();assertEquals(1,tasks.size());tasks.remove(0).run();assertTrue(tasks.isEmpty());assertEquals(1,warnings.size());assertTrue(warnings.get(0).contains("attempt 3"));}
+ @Test void jdaFailureCallbackIsContained(){FakeGateway g=new FakeGateway(DiscordGateway.State.READY,true);List<String>warnings=new ArrayList<>();assertDoesNotThrow(()->new DiscordAlertService(()->config(3),g,(r,t)->{},warnings::add,x->{}).send(null));assertTrue(g.sent);assertEquals(1,warnings.size());}
+ private static final class FakeGateway implements DiscordGateway{private final State state;private final boolean fail;boolean sent;FakeGateway(State s,boolean f){state=s;fail=f;}public State state(String id){return state;}public void send(String id,github.scarsz.discordsrv.dependencies.jda.api.entities.MessageEmbed e,Runnable ok,java.util.function.Consumer<Throwable> failure){sent=true;if(fail)failure.accept(new RuntimeException("safe failure"));else ok.run();}}
+}

@@ -1,0 +1,34 @@
+new-day:
+  title: "💰 Cobro diario de Towny completado"
+  town-upkeep: "🏘️ Mantenimiento de ciudades"
+  nation-upkeep: "👑 Mantenimiento de naciones"
+  bankruptcies: "🚨 Ciudades en bancarrota"
+  fallen-towns: "🏚️ Ciudades caídas"
+  fallen-nations: "👑 Naciones caídas"
+  none: "Ninguna"
+bankruptcy:
+  title: "🚨 Ciudad en bancarrota"
+  town: "Ciudad"
+  mayor: "Alcalde"
+  nation: "Nación"
+  balance: "Balance"
+  residents: "Residentes"
+ruin:
+  title: "🏚️ Ciudad en ruinas"
+  town: "Ciudad"
+  old-mayor: "Alcalde anterior"
+  nation: "Nación"
+  residents: "Residentes"
+test:
+  title: "✅ Alerta de prueba"
+  description: "TownyAlerts está conectado mediante DiscordSRV."
+missed-new-day:
+  schedule-passed:
+    title: "⚠️ El horario programado del New Day de Towny ya pasó"
+    detected: "TownyAlerts inició después del horario esperado del cobro diario."
+  confirmed:
+    title: "⚠️ El New Day de Towny ocurrió mientras TownyAlerts estaba desconectado"
+    detected: "El log actual de Towny confirma la tarea diaria para este ciclo esperado."
+  no-details: "TownyAlerts no pudo confirmar de forma independiente el resultado detallado de ese New Day."
+  no-action: "TownyAlerts no ejecutó ni modificó impuestos ni balances."
+footer: "TownyAlerts • DynaDev"

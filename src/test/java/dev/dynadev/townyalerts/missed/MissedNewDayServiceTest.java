@@ -1,0 +1,21 @@
+package dev.dynadev.townyalerts.missed;
+import dev.dynadev.townyalerts.config.MissedNewDayConfig; import dev.dynadev.townyalerts.storage.StorageEvent; import org.junit.jupiter.api.Test; import java.time.*; import java.util.*; import java.util.concurrent.atomic.*; import java.util.function.Consumer; import static org.junit.jupiter.api.Assertions.*;
+class MissedNewDayServiceTest {
+ private static final Instant NOW=Instant.parse("2026-08-12T12:00:00Z"),EXPECTED=NOW.minus(Duration.ofHours(2));
+ @Test void doesNothingWhenFeatureDisabled(){Fixture f=new Fixture(EXPECTED);f.service().check(new MissedNewDayConfig(false,12,true));assertEquals(0,f.notices.get());}
+ @Test void doesNothingWhenNewDayIsOutsideLookbackWindow(){Fixture f=new Fixture(NOW.minus(Duration.ofHours(13)));f.service().check(cfg(true));assertEquals(0,f.notices.get());}
+ @Test void detectsMissedNewDayInsideTwelveHourWindow(){Fixture f=new Fixture(EXPECTED);f.service().check(cfg(true));assertEquals(1,f.notices.get());}
+ @Test void doesNotDuplicateNormalNewDayEvent(){Fixture f=new Fixture(EXPECTED);f.cycles.markNormal(EXPECTED);f.service().check(cfg(true));assertEquals(0,f.notices.get());}
+ @Test void persistentStoragePreventsDuplicateMissedNotice(){Fixture f=new Fixture(EXPECTED);f.service().check(cfg(true));f.service().check(cfg(true));assertEquals(1,f.notices.get());}
+ @Test void unrecoverableDetailsProduceSafeGenericMessage(){Fixture f=new Fixture(EXPECTED);f.service().check(cfg(false));assertEquals(1,f.notices.get());}
+ @Test void scheduleAloneDoesNotClaimNewDayOccurred(){Fixture f=new Fixture(EXPECTED);f.service().check(cfg(true));assertEquals(MissedNewDayService.Detection.SCHEDULE_PASSED,f.lastDetection);}
+ @Test void unequivocalTownyLogConfirmsMissedNewDay(){Fixture f=new Fixture(EXPECTED);f.logConfirmation=true;f.service().check(cfg(true));assertEquals(MissedNewDayService.Detection.CONFIRMED_MISSED_NEW_DAY,f.lastDetection);}
+ @Test void townyRuntimeSourceHasPriorityOverLog(){Fixture f=new Fixture(EXPECTED);f.service().check(cfg(true));assertEquals(1,f.runtimeCalls.get());assertEquals(1,f.logCalls.get());}
+ @Test void logFallbackIsNotUsedWhenDisabled(){Fixture f=new Fixture(EXPECTED);f.service().check(cfg(false));assertEquals(0,f.logCalls.get());}
+ @Test void storageFailureDoesNotPreventMissedNotification(){Fixture f=new Fixture(EXPECTED);f.history.fail=true;f.service().check(cfg(true));assertEquals(1,f.notices.get());}
+ @Test void normalNewDayHasPriorityOverPendingMissedDetection(){Fixture f=new Fixture(EXPECTED);f.history.delay=true;f.service().check(cfg(true));f.cycles.markNormal(EXPECTED);f.history.complete();assertEquals(0,f.notices.get());}
+ @Test void discordFailureDoesNotAffectTowny(){Fixture f=new Fixture(EXPECTED);MissedNewDayService s=new MissedNewDayService(Clock.fixed(NOW,ZoneOffset.UTC),f.runtime(),(x,t)->false,f.cycles,f.history,"server",x->{throw new RuntimeException("Discord unavailable");});assertDoesNotThrow(()->s.check(cfg(false)));assertTrue(f.history.keys.size()==1);}
+ private MissedNewDayConfig cfg(boolean logs){return new MissedNewDayConfig(true,12,logs);}
+ private static final class Fixture {final Instant expected;final AtomicInteger notices=new AtomicInteger(),runtimeCalls=new AtomicInteger(),logCalls=new AtomicInteger();final NewDayCycleCoordinator cycles=new NewDayCycleCoordinator();final History history=new History();boolean logConfirmation;MissedNewDayService.Detection lastDetection;Fixture(Instant e){expected=e;}NewDayScheduleSource runtime(){return now->{runtimeCalls.incrementAndGet();return Optional.of(new NewDayScheduleSource.ExpectedCycle(expected,86400));};}MissedNewDayService service(){return new MissedNewDayService(Clock.fixed(NOW,ZoneOffset.UTC),runtime(),(e,t)->{logCalls.incrementAndGet();return logConfirmation;},cycles,history,"server",x->{lastDetection=x.detection();notices.incrementAndGet();});}}
+ private static final class History implements MissedHistory{final Set<String>keys=new HashSet<>();boolean fail,delay;StorageEvent pending;Consumer<Boolean> callback;public void claim(StorageEvent e,long t,Consumer<Boolean> cb){if(delay){pending=e;callback=cb;return;}if(fail){cb.accept(true);return;}cb.accept(keys.add(e.eventKey()));}void complete(){callback.accept(keys.add(pending.eventKey()));}}
+}

@@ -1,0 +1,64 @@
+# Language used by TownyAlerts.
+# Examples: en, en-us, es, es-cl, es-mx, fr, fr-ca, en-uk.
+# Language names are case-insensitive. Invalid or unavailable languages fall back to English.
+language: "en"
+
+console:
+  startup-banner: true
+
+discord:
+  channel-id: "PUT_CHANNEL_ID_HERE"
+  channels:
+    new-day: ""
+    bankruptcy: ""
+    ruin: ""
+alerts:
+  new-day-summary: true
+  town-bankruptcy: true
+  town-ruined: true
+  fallen-towns: true
+  fallen-nations: true
+  pre-new-day: false
+
+missed-new-day:
+  enabled: true
+
+  # Number of hours after the expected Towny New Day during which
+  # TownyAlerts may send a recovery notification.
+  lookback-hours: 12
+
+  # Towny runtime/API information is always preferred.
+  # Enable this only as a fallback when detailed runtime information cannot be recovered.
+  allow-log-fallback: true
+format:
+  server-name: "My Towny Server"
+  timestamp: true
+  footer: "TownyAlerts • DynaDev"
+mentions:
+  enabled: false
+retry:
+  enabled: true
+  max-attempts: 3
+  delay-seconds: 5
+
+# Optional alert history. MEMORY is the default and performs no file or network I/O.
+storage:
+  type: memory
+  server-id: "default"
+  sqlite:
+    file: "townyalerts.db"
+  remote:
+    host: "127.0.0.1"
+    port: 3306
+    database: "townyalerts"
+    username: ""
+    password: ""
+    password-env: ""
+    ssl: false
+    connection-timeout-ms: 5000
+  schema:
+    auto-create-tables: true
+  history:
+    enabled: true
+    retention-days: 0
+debug: false

@@ -1,0 +1,34 @@
+new-day:
+  title: "💰 Towny daily collection completed"
+  town-upkeep: "🏘️ Town upkeep"
+  nation-upkeep: "👑 Nation upkeep"
+  bankruptcies: "🚨 Bankrupt towns"
+  fallen-towns: "🏚️ Fallen towns"
+  fallen-nations: "👑 Fallen nations"
+  none: "None"
+bankruptcy:
+  title: "🚨 Town entered bankruptcy"
+  town: "Town"
+  mayor: "Mayor"
+  nation: "Nation"
+  balance: "Balance"
+  residents: "Residents"
+ruin:
+  title: "🏚️ Town entered ruins"
+  town: "Town"
+  old-mayor: "Former mayor"
+  nation: "Nation"
+  residents: "Residents"
+test:
+  title: "✅ Test alert"
+  description: "TownyAlerts is connected through DiscordSRV."
+missed-new-day:
+  schedule-passed:
+    title: "⚠️ Scheduled Towny New Day time has passed"
+    detected: "TownyAlerts started after the expected daily collection time."
+  confirmed:
+    title: "⚠️ Towny New Day occurred while TownyAlerts was offline"
+    detected: "Towny's current log confirms the daily task for this expected cycle."
+  no-details: "TownyAlerts could not independently confirm the detailed result of that New Day."
+  no-action: "No taxes or balances were modified by TownyAlerts."
+footer: "TownyAlerts • DynaDev"
