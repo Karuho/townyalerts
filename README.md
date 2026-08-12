@@ -2,6 +2,8 @@
 
 **Created by DynaDev** — current pre-release version: **1.0.0-beta.3**
 
+![TownyAlerts Banner](https://dynacraft.cl/assets/images/townyalerts-banner.png)
+
 TownyAlerts observes official Towny events and publishes administrative embeds through the bot and JDA instance already owned by DiscordSRV. It never changes Towny state, taxes, upkeep, balances, towns, nations, or residents. It has no webhook, bot token, telemetry, external metrics, or update checker.
 
 ## Requirements and compatibility
